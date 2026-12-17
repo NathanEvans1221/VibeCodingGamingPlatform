@@ -15,15 +15,13 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
+import type { Game } from '../types'
 
-const props = defineProps({
-  game: {
-    type: Object,
-    required: true
-  }
-})
+const props = defineProps<{
+  game: Game
+}>()
 
 const fallbackIcon = '/placeholder.svg'
 const iconSrc = ref(props.game.icon)

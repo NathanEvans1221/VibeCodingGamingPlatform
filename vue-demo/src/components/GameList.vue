@@ -7,15 +7,13 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import GameCard from './GameCard.vue'
+import type { Game } from '../types'
 
-defineProps({
-  games: {
-    type: Array,
-    required: true
-  }
-})
+defineProps<{
+  games: Game[]
+}>()
 </script>
 
 <style scoped>

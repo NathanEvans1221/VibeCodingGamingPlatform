@@ -20,7 +20,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue'
 import HeaderNav from './components/HeaderNav.vue'
 import SideMenu from './components/SideMenu.vue'
@@ -28,10 +28,12 @@ import CategoryTabs from './components/CategoryTabs.vue'
 import GameList from './components/GameList.vue'
 import FooterInfo from './components/FooterInfo.vue'
 import gamesData from './data/games.json'
+import type { Category, Game } from './types'
 
-const activeCategory = ref('all')
+const games: Game[] = gamesData
+const activeCategory = ref<string>('all')
 
-const categories = [
+const categories: Category[] = [
   { id: 'all', label: '全部' },
   { id: 'global', label: '國際區' },
   { id: 'classic', label: 'SLOT' },
@@ -41,11 +43,11 @@ const categories = [
   { id: 'jackpot', label: '彩金' }
 ]
 
-const filteredGames = computed(() => {
+const filteredGames = computed<Game[]>(() => {
   if (activeCategory.value === 'all') {
-    return gamesData
+    return games
   }
-  return gamesData.filter(game => game.category === activeCategory.value)
+  return games.filter(game => game.category === activeCategory.value)
 })
 </script>
 

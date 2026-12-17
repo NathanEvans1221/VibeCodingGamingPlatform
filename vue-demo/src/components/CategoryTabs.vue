@@ -13,19 +13,17 @@
   </div>
 </template>
 
-<script setup>
-defineProps({
-  tabs: {
-    type: Array,
-    required: true
-  },
-  modelValue: {
-    type: String,
-    required: true
-  }
-})
+<script setup lang="ts">
+import type { Category } from '../types'
 
-defineEmits(['update:modelValue'])
+defineProps<{
+  tabs: Category[]
+  modelValue: string
+}>()
+
+defineEmits<{
+  'update:modelValue': [value: string]
+}>()
 </script>
 
 <style scoped>
