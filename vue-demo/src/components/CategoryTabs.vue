@@ -51,6 +51,11 @@ button:hover {
   color: #fff;
 }
 
+button:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
+}
+
 button.active {
   background-color: #ffd700;
   color: #000;

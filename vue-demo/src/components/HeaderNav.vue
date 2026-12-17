@@ -1,21 +1,50 @@
 <template>
   <header class="header-nav">
-    <div class="logo">
-      <h1>Online</h1>
+    <div class="header-left">
+      <button
+        type="button"
+        class="menu-toggle"
+        :aria-expanded="isMenuOpen"
+        aria-controls="side-menu"
+        aria-label="切換側邊選單"
+        @click="$emit('toggleMenu')"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+      <div class="logo">
+        <h1>Online</h1>
+      </div>
     </div>
     <nav class="main-menu" aria-label="主要導覽">
       <ul>
-        <li aria-current="page">遊戲介紹</li>
-        <li>下載專區</li>
-        <li>儲值中心</li>
-        <li>客服中心</li>
+        <li v-for="item in menuItems" :key="item">
+          <button
+            type="button"
+            class="nav-button"
+            :aria-current="activeItem === item ? 'page' : undefined"
+            @click="activeItem = item"
+          >
+            {{ item }}
+          </button>
+        </li>
       </ul>
     </nav>
   </header>
 </template>
 
-<script setup>
-// Header logic
+<script setup lang="ts">
+import { ref } from 'vue'
+
+defineProps<{
+  isMenuOpen: boolean
+}>()
+
+defineEmits<{
+  toggleMenu: []
+}>()
+
+const menuItems = ['遊戲介紹', '下載專區', '儲值中心', '客服中心']
+const activeItem = ref('遊戲介紹')
 </script>
 
 <style scoped>
@@ -28,6 +57,35 @@
   background-color: #1a1a1a;
   color: #fff;
   box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 30;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background-color: #2a2a2a;
+  color: #fff;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible,
+.nav-button:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
 }
 
 .logo h1 {
@@ -44,15 +102,31 @@
   padding: 0;
 }
 
-.main-menu li {
+.nav-button {
+  background: none;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 4px;
   white-space: nowrap;
   color: #ddd;
+  font-size: 1rem;
   font-weight: 500;
+  cursor: pointer;
   transition: color 0.3s;
 }
 
-.main-menu li[aria-current="page"] {
+.nav-button:hover {
+  color: #fff;
+}
+
+.nav-button[aria-current="page"] {
   color: #ffd700;
+}
+
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {

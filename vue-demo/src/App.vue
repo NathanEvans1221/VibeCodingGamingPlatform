@@ -1,10 +1,21 @@
 <template>
   <div class="app-container">
-    <HeaderNav />
-    
+    <HeaderNav
+      :is-menu-open="isSideMenuOpen"
+      @toggle-menu="isSideMenuOpen = !isSideMenuOpen"
+    />
+
     <div class="main-layout">
-      <SideMenu class="side-menu-container" />
-      
+      <div
+        v-if="isSideMenuOpen"
+        class="menu-backdrop"
+        @click="isSideMenuOpen = false"
+      />
+      <SideMenu
+        :class="['side-menu-container', { 'is-open': isSideMenuOpen }]"
+        @select="isSideMenuOpen = false"
+      />
+
       <main class="content-area">
         <CategoryTabs 
           :tabs="categories" 
@@ -32,6 +43,7 @@ import type { Category, Game } from './types'
 
 const games: Game[] = gamesData
 const activeCategory = ref<string>('all')
+const isSideMenuOpen = ref(false)
 
 const categories: Category[] = [
   { id: 'all', label: '全部' },
@@ -59,6 +71,7 @@ const filteredGames = computed<Game[]>(() => {
 }
 
 .main-layout {
+  position: relative;
   display: flex;
   flex: 1;
   overflow: hidden; /* Prevent body scroll */
@@ -66,6 +79,23 @@ const filteredGames = computed<Game[]>(() => {
 
 .side-menu-container {
   display: none; /* Hidden on mobile by default */
+}
+
+.side-menu-container.is-open {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 20;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.menu-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 15;
 }
 
 .content-area {
@@ -82,8 +112,15 @@ const filteredGames = computed<Game[]>(() => {
 }
 
 @media (min-width: 768px) {
-  .side-menu-container {
+  .side-menu-container,
+  .side-menu-container.is-open {
     display: block;
+    position: static;
+    box-shadow: none;
+  }
+
+  .menu-backdrop {
+    display: none;
   }
 }
 </style>
