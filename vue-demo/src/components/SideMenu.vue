@@ -30,12 +30,9 @@
 }
 
 .side-menu li {
-  border-bottom: 1px solid #333;
-}
-
-.side-menu li {
   display: block;
   padding: 15px 20px;
+  border-bottom: 1px solid #333;
   color: #aaa;
   transition: background 0.3s, color 0.3s;
 }

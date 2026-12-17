@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { Game } from '../types'
 
 const props = defineProps<{
@@ -24,12 +24,21 @@ const props = defineProps<{
 }>()
 
 const fallbackIcon = '/placeholder.svg'
-const iconSrc = ref(props.game.icon)
+const hasError = ref(false)
+
+watch(
+  () => props.game.icon,
+  () => {
+    hasError.value = false
+  }
+)
+
+const iconSrc = computed(() =>
+  hasError.value || !props.game.icon ? fallbackIcon : props.game.icon
+)
 
 function useFallbackIcon() {
-  if (iconSrc.value === fallbackIcon) return
-
-  iconSrc.value = fallbackIcon
+  hasError.value = true
 }
 </script>
 
