@@ -11,7 +11,7 @@
     "fetch-icons": "node scripts/fetch-icons.js"
   },
   "devDependencies": {
-    "jsdom": "^22.1.0",
+    "node-html-parser": "^9.0.22",
     "typescript": "~5.9.3",
     "vite": "^6.0.0",
     "vue-tsc": "^3.4.3"

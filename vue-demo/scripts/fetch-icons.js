@@ -1,7 +1,7 @@
 // scripts/fetch-icons.js
 import fs from 'fs';
 import path from 'path';
-import { JSDOM } from 'jsdom';
+import { parse } from 'node-html-parser';
 
 const dataPath = path.resolve('src/data/games.json');
 const games = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
@@ -21,8 +21,8 @@ async function fetchIconsFromList() {
     }
 
     const html = await res.text();
-    const dom = new JSDOM(html, { url: LIST_URL });
-    const cards = dom.window.document.querySelectorAll('a.js-item.game-card');
+    const root = parse(html);
+    const cards = root.querySelectorAll('a.js-item.game-card');
     const map = new Map();
     cards.forEach(card => {
         const img = card.querySelector('img');
@@ -33,7 +33,6 @@ async function fetchIconsFromList() {
             if (name && iconUrl) map.set(name, new URL(iconUrl, LIST_URL).href);
         }
     });
-    dom.window.close();
 
     if (map.size === 0) {
         throw new Error('No game icons found on the list page');
