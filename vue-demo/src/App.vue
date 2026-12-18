@@ -20,11 +20,30 @@
       />
 
       <main class="content-area">
-        <CategoryTabs
-          v-if="activeSection === 'games'"
-          :tabs="categories"
-          v-model="activeCategory"
-        />
+        <div v-if="activeSection === 'games'" class="catalog-controls">
+          <CategoryTabs
+            :tabs="categories"
+            v-model="activeCategory"
+          />
+          <div class="search-bar">
+            <input
+              v-model.trim="searchQuery"
+              type="search"
+              class="search-input"
+              placeholder="搜尋遊戲名稱或介紹…"
+              aria-label="搜尋遊戲"
+            >
+            <button
+              v-if="searchQuery"
+              type="button"
+              class="clear-search-button"
+              aria-label="清除搜尋關鍵字"
+              @click="searchQuery = ''"
+            >
+              清除
+            </button>
+          </div>
+        </div>
 
         <div class="scrollable-content">
           <GameList
@@ -73,6 +92,7 @@ import type { Category, Game, SectionId } from './types'
 
 const games: Game[] = gamesData
 const activeCategory = ref<string>('all')
+const searchQuery = ref<string>('')
 const isSideMenuOpen = ref(false)
 const activeSection = ref<SectionId>(parseSectionFromHash(window.location.hash))
 const selectedGame = ref<Game | null>(null)
@@ -105,10 +125,20 @@ onUnmounted(() => {
 const categories: Category[] = CATEGORIES
 
 const filteredGames = computed<Game[]>(() => {
-  if (activeCategory.value === 'all') {
-    return games
-  }
-  return games.filter(game => game.category === activeCategory.value)
+  const keyword = searchQuery.value.toLowerCase()
+  return games.filter((game) => {
+    const matchesCategory = activeCategory.value === 'all' || game.category === activeCategory.value
+    if (!matchesCategory) {
+      return false
+    }
+    if (!keyword) {
+      return true
+    }
+    return (
+      game.name.toLowerCase().includes(keyword) ||
+      game.description.toLowerCase().includes(keyword)
+    )
+  })
 })
 </script>
 
@@ -153,6 +183,54 @@ const filteredGames = computed<Game[]>(() => {
   flex-direction: column;
   background-color: #181818;
   overflow: hidden;
+}
+
+.catalog-controls {
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #2c2c2c;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 16px;
+}
+
+.search-input {
+  flex: 1;
+  max-width: 360px;
+  padding: 8px 14px;
+  border: 1px solid #444;
+  border-radius: 999px;
+  background-color: #2a2a2a;
+  color: #fff;
+  font-size: 0.92rem;
+}
+
+.search-input::placeholder {
+  color: #888;
+}
+
+.search-input:focus-visible,
+.clear-search-button:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
+}
+
+.clear-search-button {
+  padding: 6px 12px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background-color: #2f2f2f;
+  color: #ddd;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.clear-search-button:hover {
+  border-color: #ffd700;
+  color: #ffd700;
 }
 
 .scrollable-content {
