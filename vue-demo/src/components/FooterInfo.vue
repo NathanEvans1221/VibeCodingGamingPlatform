@@ -67,12 +67,14 @@ const footerItems: FooterTopic[] = [
 
 <style scoped>
 .footer-info {
-  background-color: var(--color-accent-contrast);
-  color: #666;
-  padding: 20px;
+  background-color: rgba(6, 10, 22, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--color-text-subtle);
+  padding: 24px 20px;
   text-align: center;
-  font-size: 0.9rem;
-  border-top: 1px solid var(--color-bg-sidebar);
+  font-size: 0.88rem;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .footer-content {

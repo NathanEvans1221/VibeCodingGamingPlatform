@@ -108,10 +108,10 @@ const categoryLabel = computed(() =>
 
 .category-badge {
   display: inline-block;
-  padding: 2px 10px;
+  padding: 3px 10px;
   border-radius: 999px;
-  background-color: var(--color-bg-elevated);
-  border: 1px solid rgba(255, 215, 0, 0.6);
+  background-color: rgba(0, 229, 255, 0.12);
+  border: 1px solid var(--color-border-strong);
   color: var(--color-accent);
   font-size: 0.78rem;
   font-weight: 600;
@@ -125,7 +125,7 @@ const categoryLabel = computed(() =>
 
 .modal-description {
   margin: 0 0 14px;
-  color: #ccc;
+  color: var(--color-text-secondary);
   font-size: 0.94rem;
   line-height: 1.6;
 }
@@ -133,10 +133,10 @@ const categoryLabel = computed(() =>
 .launch-notice {
   margin: 0 0 14px;
   padding: 8px 12px;
-  border-radius: 6px;
-  background-color: rgba(255, 215, 0, 0.14);
-  border: 1px solid rgba(255, 215, 0, 0.45);
-  color: #ffe678;
+  border-radius: 8px;
+  background-color: rgba(0, 229, 255, 0.12);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-accent-hover);
   font-size: 0.86rem;
 }
 
@@ -151,33 +151,38 @@ const categoryLabel = computed(() =>
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 16px;
-  border-radius: 6px;
+  padding: 8px 18px;
+  border-radius: 8px;
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .primary-button {
   border: none;
-  background-color: var(--color-accent);
+  background: var(--gradient-accent);
   color: var(--color-accent-contrast);
+  font-weight: 700;
+  box-shadow: var(--glow-accent);
 }
 
 .primary-button:hover {
-  background-color: var(--color-accent-hover);
+  background: var(--gradient-accent-hover);
+  box-shadow: var(--glow-accent-strong);
 }
 
 .secondary-link {
-  border: 1px solid var(--color-border-muted);
+  border: 1px solid var(--color-border-default);
   color: var(--color-text-secondary);
-  background-color: transparent;
+  background-color: var(--color-bg-control);
 }
 
 .secondary-link:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+  box-shadow: var(--glow-accent);
 }
 
 .primary-button:focus-visible,

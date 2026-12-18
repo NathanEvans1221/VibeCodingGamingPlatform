@@ -153,10 +153,11 @@ function handleSubmit() {
 }
 
 .tab-button.active {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--gradient-accent);
+  border-color: transparent;
   color: var(--color-accent-contrast);
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: var(--glow-accent);
 }
 
 h2 {
@@ -204,16 +205,20 @@ h2 {
   margin-top: 4px;
   padding: 10px 16px;
   border: none;
-  border-radius: 6px;
-  background-color: var(--color-accent);
+  border-radius: 8px;
+  background: var(--gradient-accent);
   color: var(--color-accent-contrast);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: var(--glow-accent);
+  transition: box-shadow 0.2s, transform 0.15s;
 }
 
 .submit-button:hover {
-  background-color: var(--color-accent-hover);
+  background: var(--gradient-accent-hover);
+  box-shadow: var(--glow-accent-strong);
+  transform: translateY(-1px);
 }
 
 .tab-button:focus-visible,

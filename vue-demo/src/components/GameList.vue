@@ -113,9 +113,9 @@ onUnmounted(() => {
 <style scoped>
 .game-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
   gap: 20px;
-  padding: 20px;
+  padding: 24px 20px;
 }
 
 .no-data {
@@ -123,10 +123,10 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   text-align: center;
-  padding: 40px;
-  color: var(--color-text-subtle);
+  padding: 48px 20px;
+  color: var(--color-text-muted);
 }
 
 .no-data-message {
@@ -134,20 +134,22 @@ onUnmounted(() => {
 }
 
 .reset-filter-button {
-  padding: 6px 18px;
-  border: 1px solid var(--color-accent);
+  padding: 8px 20px;
+  border: 1px solid var(--color-border-strong);
   border-radius: 999px;
-  background-color: transparent;
+  background-color: rgba(0, 229, 255, 0.08);
   color: var(--color-accent);
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .reset-filter-button:hover {
-  background-color: var(--color-accent);
+  background: var(--gradient-accent);
+  border-color: transparent;
   color: var(--color-accent-contrast);
+  box-shadow: var(--glow-accent);
 }
 
 .reset-filter-button:focus-visible {
@@ -160,30 +162,35 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding: 4px 20px 28px;
+  padding: 4px 20px 32px;
 }
 
 .list-summary {
   margin: 0;
-  color: #999;
-  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
 }
 
 .load-more-button {
-  padding: 8px 24px;
-  border: 1px solid var(--color-accent);
+  padding: 9px 26px;
+  border: 1px solid var(--color-border-strong);
   border-radius: 999px;
-  background-color: transparent;
+  background-color: rgba(0, 229, 255, 0.08);
   color: var(--color-accent);
   font-size: 0.92rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
 }
 
 .load-more-button:hover {
-  background-color: var(--color-accent);
+  background: var(--gradient-accent);
+  border-color: transparent;
   color: var(--color-accent-contrast);
+  box-shadow: var(--glow-accent);
+  transform: translateY(-1px);
 }
 
 .load-more-button:focus-visible {

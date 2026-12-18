@@ -233,12 +233,14 @@ const filteredGames = computed<Game[]>(() => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-bg-content);
+  background-color: transparent;
   overflow: hidden;
 }
 
 .catalog-controls {
   background-color: var(--color-bg-bar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
@@ -251,13 +253,19 @@ const filteredGames = computed<Game[]>(() => {
 
 .search-input {
   flex: 1;
-  max-width: 360px;
-  padding: 8px 14px;
-  border: 1px solid var(--color-border-strong);
+  max-width: 380px;
+  padding: 9px 16px;
+  border: 1px solid var(--color-border-default);
   border-radius: 999px;
-  background-color: var(--color-bg-card);
+  background-color: rgba(8, 13, 27, 0.78);
   color: var(--color-text-primary);
   font-size: 0.92rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: var(--glow-accent);
 }
 
 .search-input::placeholder {
@@ -271,18 +279,20 @@ const filteredGames = computed<Game[]>(() => {
 }
 
 .clear-search-button {
-  padding: 6px 12px;
-  border: 1px solid var(--color-border-muted);
-  border-radius: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 999px;
   background-color: var(--color-bg-control);
   color: var(--color-text-secondary);
   font-size: 0.85rem;
   cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .clear-search-button:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+  box-shadow: var(--glow-accent);
 }
 
 .scrollable-content {
@@ -293,7 +303,7 @@ const filteredGames = computed<Game[]>(() => {
 .section-view {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 24px 20px 40px;
+  padding: 28px 20px 44px;
 }
 
 .section-header {
@@ -307,8 +317,11 @@ const filteredGames = computed<Game[]>(() => {
 
 .section-header h2 {
   margin: 0 0 6px;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
   color: var(--color-accent);
-  font-size: 1.5rem;
+  font-size: 1.55rem;
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.3);
 }
 
 .section-subtitle {
@@ -318,19 +331,22 @@ const filteredGames = computed<Game[]>(() => {
 }
 
 .back-button {
-  padding: 8px 16px;
-  border: 1px solid var(--color-accent);
-  border-radius: 6px;
-  background-color: transparent;
+  padding: 8px 18px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background-color: rgba(0, 229, 255, 0.08);
   color: var(--color-accent);
   cursor: pointer;
   font-size: 0.9rem;
-  transition: background-color 0.2s, color 0.2s;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .back-button:hover {
-  background-color: var(--color-accent);
+  background: var(--gradient-accent);
+  border-color: transparent;
   color: var(--color-accent-contrast);
+  box-shadow: var(--glow-accent);
 }
 
 .back-button:focus-visible {
@@ -341,14 +357,24 @@ const filteredGames = computed<Game[]>(() => {
 .section-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .section-card {
-  background-color: #252525;
-  border: 1px solid var(--color-bg-elevated);
-  border-radius: 8px;
-  padding: 18px;
+  background-color: var(--color-bg-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border-subtle);
+  border-top: 2px solid var(--color-accent);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.section-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--glow-card);
 }
 
 .section-card h3 {
@@ -359,7 +385,7 @@ const filteredGames = computed<Game[]>(() => {
 
 .section-card p {
   margin: 0;
-  color: #bbb;
+  color: var(--color-text-muted);
   font-size: 0.92rem;
   line-height: 1.6;
 }

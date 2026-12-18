@@ -130,7 +130,9 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background-color: rgba(0, 0, 0, 0.72);
+  background-color: rgba(4, 8, 20, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .base-modal-panel {
@@ -138,11 +140,11 @@ onUnmounted(() => {
   width: 100%;
   max-width: 480px;
   background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border-default);
-  border-radius: 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 16px;
   padding: 24px;
   color: var(--color-text-secondary);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.8), 0 0 28px rgba(0, 229, 255, 0.16);
 }
 
 .base-modal-panel:focus {
