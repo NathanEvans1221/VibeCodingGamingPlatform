@@ -3,6 +3,8 @@ export interface Game {
   name: string
   category: string
   icon: string
+  description: string
+  detailUrl: string
 }
 
 export interface Category {

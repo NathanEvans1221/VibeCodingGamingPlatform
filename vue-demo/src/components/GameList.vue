@@ -1,6 +1,11 @@
 <template>
   <div class="game-list">
-    <GameCard v-for="game in games" :key="game.id" :game="game" />
+    <GameCard
+      v-for="game in games"
+      :key="game.id"
+      :game="game"
+      @select="$emit('select', $event)"
+    />
     <div v-if="games.length === 0" class="no-data">
       沒有找到相關遊戲
     </div>
@@ -13,6 +18,10 @@ import type { Game } from '../types'
 
 defineProps<{
   games: Game[]
+}>()
+
+defineEmits<{
+  select: [game: Game]
 }>()
 </script>
 

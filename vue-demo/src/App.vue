@@ -27,7 +27,11 @@
         />
 
         <div class="scrollable-content">
-          <GameList v-if="activeSection === 'games'" :games="filteredGames" />
+          <GameList
+            v-if="activeSection === 'games'"
+            :games="filteredGames"
+            @select="selectedGame = $event"
+          />
           <section v-else-if="currentSectionContent" class="section-view" :aria-label="currentSectionContent.title">
             <div class="section-header">
               <div>
@@ -49,6 +53,8 @@
         </div>
       </main>
     </div>
+
+    <GameDetailModal :game="selectedGame" @close="selectedGame = null" />
   </div>
 </template>
 
@@ -58,8 +64,10 @@ import HeaderNav from './components/HeaderNav.vue'
 import SideMenu from './components/SideMenu.vue'
 import CategoryTabs from './components/CategoryTabs.vue'
 import GameList from './components/GameList.vue'
+import GameDetailModal from './components/GameDetailModal.vue'
 import FooterInfo from './components/FooterInfo.vue'
 import gamesData from './data/games.json'
+import { CATEGORIES } from './data/categories'
 import { SECTION_CONTENTS, parseSectionFromHash } from './data/sections'
 import type { Category, Game, SectionId } from './types'
 
@@ -67,6 +75,7 @@ const games: Game[] = gamesData
 const activeCategory = ref<string>('all')
 const isSideMenuOpen = ref(false)
 const activeSection = ref<SectionId>(parseSectionFromHash(window.location.hash))
+const selectedGame = ref<Game | null>(null)
 
 const currentSectionContent = computed(() =>
   activeSection.value === 'games' ? null : SECTION_CONTENTS[activeSection.value]
@@ -93,15 +102,7 @@ onUnmounted(() => {
   window.removeEventListener('hashchange', handleHashChange)
 })
 
-const categories: Category[] = [
-  { id: 'all', label: '全部' },
-  { id: 'global', label: '國際區' },
-  { id: 'classic', label: 'SLOT' },
-  { id: 'chess', label: '棋牌' },
-  { id: 'fish', label: '捕魚' },
-  { id: 'special', label: '特殊' },
-  { id: 'jackpot', label: '彩金' }
-]
+const categories: Category[] = CATEGORIES
 
 const filteredGames = computed<Game[]>(() => {
   if (activeCategory.value === 'all') {

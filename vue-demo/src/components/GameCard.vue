@@ -1,5 +1,5 @@
 <template>
-  <div class="game-card">
+  <article class="game-card">
     <div class="icon-wrapper">
       <img
         :src="iconSrc"
@@ -8,19 +8,34 @@
         decoding="async"
         @error="useFallbackIcon"
       >
+      <span class="category-badge">{{ categoryLabel }}</span>
     </div>
     <div class="info">
       <h3>{{ game.name }}</h3>
+      <p class="description">{{ game.description }}</p>
+      <button
+        type="button"
+        class="enter-button"
+        :aria-label="`檢視並進入 ${game.name}`"
+        @click="$emit('select', game)"
+      >
+        進入遊戲
+      </button>
     </div>
-  </div>
+  </article>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { getCategoryLabel } from '../data/categories'
 import type { Game } from '../types'
 
 const props = defineProps<{
   game: Game
+}>()
+
+defineEmits<{
+  select: [game: Game]
 }>()
 
 const fallbackIcon = '/placeholder.svg'
@@ -37,6 +52,8 @@ const iconSrc = computed(() =>
   hasError.value || !props.game.icon ? fallbackIcon : props.game.icon
 )
 
+const categoryLabel = computed(() => getCategoryLabel(props.game.category))
+
 function useFallbackIcon() {
   hasError.value = true
 }
@@ -44,19 +61,22 @@ function useFallbackIcon() {
 
 <style scoped>
 .game-card {
+  display: flex;
+  flex-direction: column;
   background-color: #2a2a2a;
   border-radius: 8px;
   overflow: hidden;
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.2s, transform 0.2s;
   text-align: center;
-  padding-bottom: 10px;
 }
 
 .game-card:hover {
   box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  transform: translateY(-2px);
 }
 
 .icon-wrapper {
+  position: relative;
   width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
@@ -69,10 +89,65 @@ function useFallbackIcon() {
   object-fit: cover;
 }
 
+.category-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: rgba(17, 17, 17, 0.82);
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  color: #ffd700;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  padding: 12px 10px;
+}
+
 .info h3 {
-  margin: 10px 0 0;
+  margin: 0;
   font-size: 1rem;
   color: #eee;
-  padding: 0 10px;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #aaa;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.enter-button {
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid #ffd700;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #ffd700;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.enter-button:hover {
+  background-color: #ffd700;
+  color: #111;
+}
+
+.enter-button:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
 }
 </style>
