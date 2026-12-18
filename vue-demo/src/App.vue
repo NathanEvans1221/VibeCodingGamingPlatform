@@ -3,8 +3,11 @@
     <HeaderNav
       :is-menu-open="isSideMenuOpen"
       :active-section="activeSection"
+      :current-user="currentUser"
       @toggle-menu="isSideMenuOpen = !isSideMenuOpen"
       @select-section="navigateTo"
+      @open-auth="openAuthModal"
+      @logout="currentUser = null"
     />
 
     <div class="main-layout">
@@ -74,6 +77,12 @@
     </div>
 
     <GameDetailModal :game="selectedGame" @close="selectedGame = null" />
+    <AuthModal
+      :open="isAuthModalOpen"
+      :initial-mode="authMode"
+      @close="isAuthModalOpen = false"
+      @authenticated="handleAuthenticated"
+    />
   </div>
 </template>
 
@@ -84,6 +93,7 @@ import SideMenu from './components/SideMenu.vue'
 import CategoryTabs from './components/CategoryTabs.vue'
 import GameList from './components/GameList.vue'
 import GameDetailModal from './components/GameDetailModal.vue'
+import AuthModal, { type AuthMode } from './components/AuthModal.vue'
 import FooterInfo from './components/FooterInfo.vue'
 import gamesData from './data/games.json'
 import { CATEGORIES } from './data/categories'
@@ -96,6 +106,19 @@ const searchQuery = ref<string>('')
 const isSideMenuOpen = ref(false)
 const activeSection = ref<SectionId>(parseSectionFromHash(window.location.hash))
 const selectedGame = ref<Game | null>(null)
+const currentUser = ref<string | null>(null)
+const isAuthModalOpen = ref(false)
+const authMode = ref<AuthMode>('login')
+
+function openAuthModal(mode: AuthMode) {
+  authMode.value = mode
+  isAuthModalOpen.value = true
+}
+
+function handleAuthenticated(username: string) {
+  currentUser.value = username
+  isAuthModalOpen.value = false
+}
 
 const currentSectionContent = computed(() =>
   activeSection.value === 'games' ? null : SECTION_CONTENTS[activeSection.value]

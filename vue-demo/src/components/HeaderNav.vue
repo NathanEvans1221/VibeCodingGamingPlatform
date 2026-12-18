@@ -29,6 +29,34 @@
         </li>
       </ul>
     </nav>
+    <div class="auth-actions">
+      <template v-if="currentUser">
+        <span class="user-badge">{{ currentUser }}</span>
+        <button
+          type="button"
+          class="auth-button"
+          @click="$emit('logout')"
+        >
+          登出
+        </button>
+      </template>
+      <template v-else>
+        <button
+          type="button"
+          class="auth-button"
+          @click="$emit('openAuth', 'login')"
+        >
+          登入
+        </button>
+        <button
+          type="button"
+          class="auth-button primary"
+          @click="$emit('openAuth', 'register')"
+        >
+          註冊
+        </button>
+      </template>
+    </div>
   </header>
 </template>
 
@@ -39,11 +67,14 @@ import type { SectionId } from '../types'
 defineProps<{
   isMenuOpen: boolean
   activeSection: SectionId
+  currentUser: string | null
 }>()
 
 defineEmits<{
   toggleMenu: []
   selectSection: [section: SectionId]
+  openAuth: [mode: 'login' | 'register']
+  logout: []
 }>()
 
 const menuItems = HEADER_NAV_ITEMS
@@ -123,6 +154,54 @@ const menuItems = HEADER_NAV_ITEMS
 
 .nav-button[aria-current="page"] {
   color: #ffd700;
+}
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.user-badge {
+  color: #ffd700;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.auth-button {
+  padding: 5px 12px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #eee;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.auth-button:hover {
+  border-color: #ffd700;
+  color: #ffd700;
+}
+
+.auth-button.primary {
+  border-color: #ffd700;
+  background-color: #ffd700;
+  color: #111;
+  font-weight: 600;
+}
+
+.auth-button.primary:hover {
+  background-color: #ffdf33;
+  color: #111;
+}
+
+.auth-button:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
 }
 
 @media (min-width: 768px) {
