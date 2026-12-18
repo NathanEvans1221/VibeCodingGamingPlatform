@@ -17,14 +17,14 @@
     </div>
     <nav class="main-menu" aria-label="主要導覽">
       <ul>
-        <li v-for="item in menuItems" :key="item">
+        <li v-for="item in menuItems" :key="item.id">
           <button
             type="button"
             class="nav-button"
-            :aria-current="activeItem === item ? 'page' : undefined"
-            @click="activeItem = item"
+            :aria-current="activeSection === item.id ? 'page' : undefined"
+            @click="$emit('selectSection', item.id)"
           >
-            {{ item }}
+            {{ item.label }}
           </button>
         </li>
       </ul>
@@ -33,18 +33,20 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { HEADER_NAV_ITEMS } from '../data/sections'
+import type { SectionId } from '../types'
 
 defineProps<{
   isMenuOpen: boolean
+  activeSection: SectionId
 }>()
 
 defineEmits<{
   toggleMenu: []
+  selectSection: [section: SectionId]
 }>()
 
-const menuItems = ['遊戲介紹', '下載專區', '儲值中心', '客服中心']
-const activeItem = ref('遊戲介紹')
+const menuItems = HEADER_NAV_ITEMS
 </script>
 
 <style scoped>

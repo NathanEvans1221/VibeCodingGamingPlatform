@@ -1,14 +1,14 @@
 <template>
   <aside id="side-menu" class="side-menu" aria-label="側邊導覽">
     <ul>
-      <li v-for="item in menuItems" :key="item">
+      <li v-for="item in menuItems" :key="item.id">
         <button
           type="button"
           class="side-button"
-          :aria-current="activeItem === item ? 'page' : undefined"
-          @click="selectItem(item)"
+          :aria-current="activeSection === item.id ? 'page' : undefined"
+          @click="selectItem(item.id)"
         >
-          {{ item }}
+          {{ item.label }}
         </button>
       </li>
     </ul>
@@ -16,18 +16,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { SIDE_MENU_ITEMS } from '../data/sections'
+import type { SectionId } from '../types'
 
-const emit = defineEmits<{
-  select: []
+defineProps<{
+  activeSection: SectionId
 }>()
 
-const menuItems = ['遊戲總覽', '最新活動', '系統公告', '遊戲教學', 'VIP專區']
-const activeItem = ref('遊戲總覽')
+const emit = defineEmits<{
+  select: [section: SectionId]
+}>()
 
-function selectItem(item: string) {
-  activeItem.value = item
-  emit('select')
+const menuItems = SIDE_MENU_ITEMS
+
+function selectItem(section: SectionId) {
+  emit('select', section)
 }
 </script>
 
