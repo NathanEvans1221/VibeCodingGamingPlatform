@@ -137,11 +137,11 @@ onUnmounted(() => {
   position: relative;
   width: 100%;
   max-width: 480px;
-  background-color: #242424;
-  border: 1px solid #3a3a3a;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
   border-radius: 12px;
   padding: 24px;
-  color: #ddd;
+  color: var(--color-text-secondary);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
 }
 
@@ -155,22 +155,22 @@ onUnmounted(() => {
   right: 12px;
   width: 32px;
   height: 32px;
-  border: 1px solid #444;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
-  background-color: #2f2f2f;
-  color: #ddd;
+  background-color: var(--color-bg-control);
+  color: var(--color-text-secondary);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .close-button:hover {
-  color: #fff;
-  border-color: #ffd700;
+  color: var(--color-text-primary);
+  border-color: var(--color-accent);
 }
 
 .close-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 </style>

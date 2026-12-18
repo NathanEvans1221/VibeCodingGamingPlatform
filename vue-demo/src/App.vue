@@ -233,13 +233,13 @@ const filteredGames = computed<Game[]>(() => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #181818;
+  background-color: var(--color-bg-content);
   overflow: hidden;
 }
 
 .catalog-controls {
-  background-color: #1e1e1e;
-  border-bottom: 1px solid #2c2c2c;
+  background-color: var(--color-bg-bar);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .search-bar {
@@ -253,36 +253,36 @@ const filteredGames = computed<Game[]>(() => {
   flex: 1;
   max-width: 360px;
   padding: 8px 14px;
-  border: 1px solid #444;
+  border: 1px solid var(--color-border-strong);
   border-radius: 999px;
-  background-color: #2a2a2a;
-  color: #fff;
+  background-color: var(--color-bg-card);
+  color: var(--color-text-primary);
   font-size: 0.92rem;
 }
 
 .search-input::placeholder {
-  color: #888;
+  color: var(--color-text-subtle);
 }
 
 .search-input:focus-visible,
 .clear-search-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
 .clear-search-button {
   padding: 6px 12px;
-  border: 1px solid #555;
+  border: 1px solid var(--color-border-muted);
   border-radius: 6px;
-  background-color: #2f2f2f;
-  color: #ddd;
+  background-color: var(--color-bg-control);
+  color: var(--color-text-secondary);
   font-size: 0.85rem;
   cursor: pointer;
 }
 
 .clear-search-button:hover {
-  border-color: #ffd700;
-  color: #ffd700;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .scrollable-content {
@@ -307,34 +307,34 @@ const filteredGames = computed<Game[]>(() => {
 
 .section-header h2 {
   margin: 0 0 6px;
-  color: #ffd700;
+  color: var(--color-accent);
   font-size: 1.5rem;
 }
 
 .section-subtitle {
   margin: 0;
-  color: #aaa;
+  color: var(--color-text-muted);
   font-size: 0.95rem;
 }
 
 .back-button {
   padding: 8px 16px;
-  border: 1px solid #ffd700;
+  border: 1px solid var(--color-accent);
   border-radius: 6px;
   background-color: transparent;
-  color: #ffd700;
+  color: var(--color-accent);
   cursor: pointer;
   font-size: 0.9rem;
   transition: background-color 0.2s, color 0.2s;
 }
 
 .back-button:hover {
-  background-color: #ffd700;
-  color: #111;
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
 }
 
 .back-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -346,7 +346,7 @@ const filteredGames = computed<Game[]>(() => {
 
 .section-card {
   background-color: #252525;
-  border: 1px solid #333;
+  border: 1px solid var(--color-bg-elevated);
   border-radius: 8px;
   padding: 18px;
 }
@@ -354,7 +354,7 @@ const filteredGames = computed<Game[]>(() => {
 .section-card h3 {
   margin: 0 0 8px;
   font-size: 1.05rem;
-  color: #fff;
+  color: var(--color-text-primary);
 }
 
 .section-card p {

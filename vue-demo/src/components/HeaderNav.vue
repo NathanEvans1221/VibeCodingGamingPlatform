@@ -87,8 +87,8 @@ const menuItems = HEADER_NAV_ITEMS
   align-items: center;
   padding: 0 20px;
   height: 60px;
-  background-color: #1a1a1a;
-  color: #fff;
+  background-color: var(--color-bg-header);
+  color: var(--color-text-primary);
   box-shadow: 0 2px 4px rgba(0,0,0,0.5);
   position: relative;
   z-index: 30;
@@ -107,24 +107,24 @@ const menuItems = HEADER_NAV_ITEMS
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid #444;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
-  background-color: #2a2a2a;
-  color: #fff;
+  background-color: var(--color-bg-card);
+  color: var(--color-text-primary);
   font-size: 1.125rem;
   cursor: pointer;
 }
 
 .menu-toggle:focus-visible,
 .nav-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
 .logo h1 {
   margin: 0;
   font-size: 1.5rem;
-  color: #ffd700; /* Gold */
+  color: var(--color-accent);
 }
 
 .main-menu ul {
@@ -141,7 +141,7 @@ const menuItems = HEADER_NAV_ITEMS
   padding: 6px 8px;
   border-radius: 4px;
   white-space: nowrap;
-  color: #ddd;
+  color: var(--color-text-secondary);
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
@@ -149,11 +149,11 @@ const menuItems = HEADER_NAV_ITEMS
 }
 
 .nav-button:hover {
-  color: #fff;
+  color: var(--color-text-primary);
 }
 
 .nav-button[aria-current="page"] {
-  color: #ffd700;
+  color: var(--color-accent);
 }
 
 .auth-actions {
@@ -164,7 +164,7 @@ const menuItems = HEADER_NAV_ITEMS
 }
 
 .user-badge {
-  color: #ffd700;
+  color: var(--color-accent);
   font-size: 0.9rem;
   font-weight: 600;
   white-space: nowrap;
@@ -172,7 +172,7 @@ const menuItems = HEADER_NAV_ITEMS
 
 .auth-button {
   padding: 5px 12px;
-  border: 1px solid #555;
+  border: 1px solid var(--color-border-muted);
   border-radius: 6px;
   background-color: transparent;
   color: #eee;
@@ -183,24 +183,24 @@ const menuItems = HEADER_NAV_ITEMS
 }
 
 .auth-button:hover {
-  border-color: #ffd700;
-  color: #ffd700;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .auth-button.primary {
-  border-color: #ffd700;
-  background-color: #ffd700;
-  color: #111;
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
   font-weight: 600;
 }
 
 .auth-button.primary:hover {
-  background-color: #ffdf33;
-  color: #111;
+  background-color: var(--color-accent-hover);
+  color: var(--color-accent-contrast);
 }
 
 .auth-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 

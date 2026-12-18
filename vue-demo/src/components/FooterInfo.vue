@@ -67,12 +67,12 @@ const footerItems: FooterTopic[] = [
 
 <style scoped>
 .footer-info {
-  background-color: #111;
+  background-color: var(--color-accent-contrast);
   color: #666;
   padding: 20px;
   text-align: center;
   font-size: 0.9rem;
-  border-top: 1px solid #222;
+  border-top: 1px solid var(--color-bg-sidebar);
 }
 
 .footer-content {
@@ -98,11 +98,11 @@ const footerItems: FooterTopic[] = [
 }
 
 .footer-link-button:hover {
-  color: #ffd700;
+  color: var(--color-accent);
 }
 
 .footer-link-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -114,7 +114,7 @@ const footerItems: FooterTopic[] = [
 .footer-modal-title {
   margin: 0 0 12px;
   font-size: 1.2rem;
-  color: #ffd700;
+  color: var(--color-accent);
 }
 
 .footer-modal-body {

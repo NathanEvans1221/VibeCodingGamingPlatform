@@ -2,16 +2,38 @@
   box-sizing: border-box;
 }
 
+:root {
+  --color-accent: #ffd700;
+  --color-accent-hover: #ffdf33;
+  --color-accent-contrast: #111;
+  --color-bg-base: #121212;
+  --color-bg-content: #181818;
+  --color-bg-header: #1a1a1a;
+  --color-bg-bar: #1e1e1e;
+  --color-bg-sidebar: #222;
+  --color-bg-surface: #242424;
+  --color-bg-card: #2a2a2a;
+  --color-bg-control: #2f2f2f;
+  --color-bg-elevated: #333;
+  --color-border-subtle: #2c2c2c;
+  --color-border-default: #3a3a3a;
+  --color-border-strong: #444;
+  --color-border-muted: #555;
+  --color-text-primary: #fff;
+  --color-text-secondary: #ddd;
+  --color-text-muted: #aaa;
+  --color-text-subtle: #888;
+  --color-danger: #ff7b7b;
+
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  background-color: #121212;
-  color: #fff;
-}
-
-:root {
-  line-height: 1.5;
-  font-weight: 400;
-  color-scheme: dark;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
 }

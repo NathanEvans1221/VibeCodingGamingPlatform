@@ -63,7 +63,7 @@ function useFallbackIcon() {
 .game-card {
   display: flex;
   flex-direction: column;
-  background-color: #2a2a2a;
+  background-color: var(--color-bg-card);
   border-radius: 8px;
   overflow: hidden;
   transition: box-shadow 0.2s, transform 0.2s;
@@ -97,7 +97,7 @@ function useFallbackIcon() {
   border-radius: 999px;
   background-color: rgba(17, 17, 17, 0.82);
   border: 1px solid rgba(255, 215, 0, 0.55);
-  color: #ffd700;
+  color: var(--color-accent);
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -119,10 +119,11 @@ function useFallbackIcon() {
 .description {
   margin: 0;
   font-size: 0.8rem;
-  color: #aaa;
+  color: var(--color-text-muted);
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   flex: 1;
@@ -131,10 +132,10 @@ function useFallbackIcon() {
 .enter-button {
   margin-top: 4px;
   padding: 6px 12px;
-  border: 1px solid #ffd700;
+  border: 1px solid var(--color-accent);
   border-radius: 6px;
   background-color: transparent;
-  color: #ffd700;
+  color: var(--color-accent);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -142,12 +143,12 @@ function useFallbackIcon() {
 }
 
 .enter-button:hover {
-  background-color: #ffd700;
-  color: #111;
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
 }
 
 .enter-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 </style>

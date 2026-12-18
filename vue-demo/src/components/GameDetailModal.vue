@@ -103,9 +103,9 @@ const categoryLabel = computed(() =>
   display: inline-block;
   padding: 2px 10px;
   border-radius: 999px;
-  background-color: #333;
+  background-color: var(--color-bg-elevated);
   border: 1px solid rgba(255, 215, 0, 0.6);
-  color: #ffd700;
+  color: var(--color-accent);
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -113,7 +113,7 @@ const categoryLabel = computed(() =>
 .modal-info h2 {
   margin: 8px 0;
   font-size: 1.35rem;
-  color: #fff;
+  color: var(--color-text-primary);
 }
 
 .modal-description {
@@ -154,28 +154,28 @@ const categoryLabel = computed(() =>
 
 .primary-button {
   border: none;
-  background-color: #ffd700;
-  color: #111;
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
 }
 
 .primary-button:hover {
-  background-color: #ffdf33;
+  background-color: var(--color-accent-hover);
 }
 
 .secondary-link {
-  border: 1px solid #555;
-  color: #ddd;
+  border: 1px solid var(--color-border-muted);
+  color: var(--color-text-secondary);
   background-color: transparent;
 }
 
 .secondary-link:hover {
-  border-color: #ffd700;
-  color: #ffd700;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .primary-button:focus-visible,
 .secondary-link:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 

@@ -144,25 +144,25 @@ function handleSubmit() {
 
 .tab-button {
   padding: 6px 14px;
-  border: 1px solid #444;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
-  background-color: #2f2f2f;
+  background-color: var(--color-bg-control);
   color: #ccc;
   font-size: 0.9rem;
   cursor: pointer;
 }
 
 .tab-button.active {
-  background-color: #ffd700;
-  border-color: #ffd700;
-  color: #111;
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
   font-weight: 600;
 }
 
 h2 {
   margin: 0 0 6px;
   font-size: 1.25rem;
-  color: #fff;
+  color: var(--color-text-primary);
 }
 
 .demo-note {
@@ -182,21 +182,21 @@ h2 {
   flex-direction: column;
   gap: 6px;
   font-size: 0.9rem;
-  color: #ddd;
+  color: var(--color-text-secondary);
 }
 
 .field input {
   padding: 9px 12px;
-  border: 1px solid #444;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
-  background-color: #1a1a1a;
-  color: #fff;
+  background-color: var(--color-bg-header);
+  color: var(--color-text-primary);
   font-size: 0.95rem;
 }
 
 .error-message {
   margin: 0;
-  color: #ff7b7b;
+  color: var(--color-danger);
   font-size: 0.86rem;
 }
 
@@ -205,21 +205,21 @@ h2 {
   padding: 10px 16px;
   border: none;
   border-radius: 6px;
-  background-color: #ffd700;
-  color: #111;
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .submit-button:hover {
-  background-color: #ffdf33;
+  background-color: var(--color-accent-hover);
 }
 
 .tab-button:focus-visible,
 .field input:focus-visible,
 .submit-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 </style>

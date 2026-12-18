@@ -126,7 +126,7 @@ onUnmounted(() => {
   gap: 12px;
   text-align: center;
   padding: 40px;
-  color: #888;
+  color: var(--color-text-subtle);
 }
 
 .no-data-message {
@@ -135,10 +135,10 @@ onUnmounted(() => {
 
 .reset-filter-button {
   padding: 6px 18px;
-  border: 1px solid #ffd700;
+  border: 1px solid var(--color-accent);
   border-radius: 999px;
   background-color: transparent;
-  color: #ffd700;
+  color: var(--color-accent);
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
@@ -146,12 +146,12 @@ onUnmounted(() => {
 }
 
 .reset-filter-button:hover {
-  background-color: #ffd700;
-  color: #111;
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
 }
 
 .reset-filter-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -171,10 +171,10 @@ onUnmounted(() => {
 
 .load-more-button {
   padding: 8px 24px;
-  border: 1px solid #ffd700;
+  border: 1px solid var(--color-accent);
   border-radius: 999px;
   background-color: transparent;
-  color: #ffd700;
+  color: var(--color-accent);
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
@@ -182,12 +182,12 @@ onUnmounted(() => {
 }
 
 .load-more-button:hover {
-  background-color: #ffd700;
-  color: #111;
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
 }
 
 .load-more-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 

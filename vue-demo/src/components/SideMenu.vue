@@ -37,7 +37,7 @@ function selectItem(section: SectionId) {
 <style scoped>
 .side-menu {
   width: 200px;
-  background-color: #222;
+  background-color: var(--color-bg-sidebar);
   padding: 20px 0;
   height: 100%;
   flex-shrink: 0;
@@ -50,7 +50,7 @@ function selectItem(section: SectionId) {
 }
 
 .side-menu li {
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--color-bg-elevated);
 }
 
 .side-button {
@@ -61,7 +61,7 @@ function selectItem(section: SectionId) {
   border: none;
   border-left: 4px solid transparent;
   padding: 15px 20px;
-  color: #aaa;
+  color: var(--color-text-muted);
   font-size: 1rem;
   cursor: pointer;
   transition: background 0.3s, color 0.3s;
@@ -69,17 +69,17 @@ function selectItem(section: SectionId) {
 
 .side-button:hover {
   background-color: #2b2b2b;
-  color: #fff;
+  color: var(--color-text-primary);
 }
 
 .side-button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: -2px;
 }
 
 .side-button[aria-current="page"] {
-  background-color: #333;
-  color: #ffd700;
-  border-left-color: #ffd700;
+  background-color: var(--color-bg-elevated);
+  color: var(--color-accent);
+  border-left-color: var(--color-accent);
 }
 </style>

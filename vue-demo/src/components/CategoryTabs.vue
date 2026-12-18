@@ -33,7 +33,7 @@ defineEmits<{
   display: flex;
   gap: 10px;
   padding: 20px;
-  background-color: #1e1e1e;
+  background-color: var(--color-bg-bar);
   overflow-x: auto;
 }
 
@@ -42,8 +42,8 @@ button {
   align-items: center;
   gap: 6px;
   padding: 8px 20px;
-  background-color: #333;
-  border: 1px solid #444;
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
   border-radius: 20px;
   color: #ccc;
   cursor: pointer;
@@ -64,19 +64,19 @@ button.active .tab-count {
 }
 
 button:hover {
-  background-color: #444;
-  color: #fff;
+  background-color: var(--color-border-strong);
+  color: var(--color-text-primary);
 }
 
 button:focus-visible {
-  outline: 2px solid #ffd700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
 button.active {
-  background-color: #ffd700;
+  background-color: var(--color-accent);
   color: #000;
-  border-color: #ffd700;
+  border-color: var(--color-accent);
   font-weight: bold;
 }
 </style>
