@@ -26,6 +26,7 @@
         <div v-if="activeSection === 'games'" class="catalog-controls">
           <CategoryTabs
             :tabs="categories"
+            :counts="categoryCounts"
             v-model="activeCategory"
           />
           <div class="search-bar">
@@ -52,7 +53,9 @@
           <GameList
             v-if="activeSection === 'games'"
             :games="filteredGames"
+            :can-reset="hasActiveFilter"
             @select="selectedGame = $event"
+            @reset="resetFilters"
           />
           <section v-else-if="currentSectionContent" class="section-view" :aria-label="currentSectionContent.title">
             <div class="section-header">
@@ -154,6 +157,23 @@ onUnmounted(() => {
 })
 
 const categories: Category[] = CATEGORIES
+
+const categoryCounts = computed<Record<string, number>>(() => {
+  const counts: Record<string, number> = { all: games.length }
+  for (const game of games) {
+    counts[game.category] = (counts[game.category] ?? 0) + 1
+  }
+  return counts
+})
+
+const hasActiveFilter = computed(
+  () => activeCategory.value !== 'all' || searchQuery.value.length > 0
+)
+
+function resetFilters() {
+  activeCategory.value = 'all'
+  searchQuery.value = ''
+}
 
 const filteredGames = computed<Game[]>(() => {
   const keyword = searchQuery.value.toLowerCase()

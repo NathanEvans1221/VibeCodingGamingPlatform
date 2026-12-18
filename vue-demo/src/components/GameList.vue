@@ -8,7 +8,15 @@
         @select="$emit('select', $event)"
       />
       <div v-if="games.length === 0" class="no-data">
-        沒有找到相關遊戲
+        <p class="no-data-message">沒有找到相關遊戲</p>
+        <button
+          v-if="canReset"
+          type="button"
+          class="reset-filter-button"
+          @click="$emit('reset')"
+        >
+          重設篩選
+        </button>
       </div>
     </div>
 
@@ -38,14 +46,17 @@ const props = withDefaults(
   defineProps<{
     games: Game[]
     pageSize?: number
+    canReset?: boolean
   }>(),
   {
     pageSize: 8,
+    canReset: false,
   }
 )
 
 defineEmits<{
   select: [game: Game]
+  reset: []
 }>()
 
 const visibleCount = ref(props.pageSize)
@@ -109,9 +120,39 @@ onUnmounted(() => {
 
 .no-data {
   grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   text-align: center;
   padding: 40px;
   color: #888;
+}
+
+.no-data-message {
+  margin: 0;
+}
+
+.reset-filter-button {
+  padding: 6px 18px;
+  border: 1px solid #ffd700;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #ffd700;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.reset-filter-button:hover {
+  background-color: #ffd700;
+  color: #111;
+}
+
+.reset-filter-button:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
 }
 
 .list-footer {

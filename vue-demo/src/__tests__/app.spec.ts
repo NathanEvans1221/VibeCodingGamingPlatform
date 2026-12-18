@@ -39,16 +39,17 @@ describe('VibeCodingGamingPlatform App', () => {
     expect(root.querySelectorAll('.game-card')).toHaveLength(16)
 
     const chessTab = Array.from(root.querySelectorAll<HTMLButtonElement>('.category-tabs button')).find(
-      (btn) => btn.textContent?.trim() === '棋牌'
+      (btn) => btn.textContent?.includes('棋牌')
     )
     expect(chessTab).not.toBeUndefined()
+    expect(chessTab!.querySelector('.tab-count')?.textContent?.trim()).toBe('1')
     chessTab!.click()
     await nextTick()
     expect(root.querySelectorAll('.game-card')).toHaveLength(1)
     expect(root.textContent).toContain('摜蛋')
   })
 
-  it('filters games by search query and shows empty state when unmatched', async () => {
+  it('filters games by search query, shows empty state, and resets filters', async () => {
     const root = mountComponent(App)
     const input = root.querySelector<HTMLInputElement>('.search-input')!
     input.value = '範馬刃牙'
@@ -61,6 +62,13 @@ describe('VibeCodingGamingPlatform App', () => {
     await nextTick()
     expect(root.querySelectorAll('.game-card')).toHaveLength(0)
     expect(root.textContent).toContain('沒有找到相關遊戲')
+
+    const resetBtn = root.querySelector<HTMLButtonElement>('.reset-filter-button')
+    expect(resetBtn).not.toBeNull()
+    resetBtn!.click()
+    await nextTick()
+    expect(root.querySelectorAll('.game-card')).toHaveLength(8)
+    expect(input.value).toBe('')
   })
 
   it('toggles mobile side menu and switches navigation sections', async () => {
