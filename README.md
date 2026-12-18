@@ -19,6 +19,33 @@ Google Antigravity 使用 Gemini 3 Pro (High) 模式
 4. 遊戲資料: `vue-demo/src/data/games.json` 已保存遊戲名稱、分類與遠端圖示網址；圖示載入失敗時會顯示本地備援圖。
 5. 執行: 請進入 vue-demo 資料夾執行 npm install 與 npm run dev 即可預覽。
 
+## 執行方式
+
+進入 `vue-demo` 目錄後執行：
+
+```bash
+cd vue-demo
+
+# 1. 安裝依賴（首次或依賴有更新時）
+npm install
+
+# 2. 啟動開發伺服器（瀏覽器預覽）
+npm run dev
+```
+
+### 其他常用指令
+
+```bash
+# 建置正式版與本地預覽
+npm run build
+npm run preview
+
+# 執行測試、Lint 與 Vue 型別檢查
+npm run test
+npm run lint
+npm run typecheck:vue
+```
+
 ## 圖示自動抓取腳本
 
 `node scripts/fetch-icons.js` 會從 https://www.xin-stars.com/GameIntro/GAME_List/ 抓取每個遊戲的真實圖示 URL，並更新 `src/data/games.json`。
@@ -26,13 +53,20 @@ Google Antigravity 使用 Gemini 3 Pro (High) 模式
 ### 使用方式
 
 ```bash
-# 安裝依賴（已在 package.json 中列出）
-npm install
+cd vue-demo
 
-# 執行腳本，更新圖示
+# 抓取遠端圖示 URL 並更新 games.json
 npm run fetch-icons
-# 或者直接
-node scripts/fetch-icons.js
+
+# 下載圖示到本地（預設 public/icons），搭配 --use-local 可將 games.json 改為本地路徑
+node scripts/fetch-icons.js --download
+node scripts/fetch-icons.js --download public/icons --use-local
+
+# 產出遊戲 ICON 的 Markdown 對應表（預設 src/data/icon-list.md）
+node scripts/fetch-icons.js --markdown
+
+# 離線模式：依現有 games.json 直接產出 Markdown 表格或下載圖示
+node scripts/fetch-icons.js --offline --markdown src/data/icon-list.md
 ```
 
 執行完畢後重新啟動開發伺服器 `npm run dev`，即可看到更新後的圖示。若遠端圖示載入失敗，`GameCard.vue` 會顯示 `public/placeholder.svg`。
