@@ -38,7 +38,7 @@ defineEmits<{
   select: [game: Game]
 }>()
 
-const fallbackIcon = '/placeholder.svg'
+const fallbackIcon = `${import.meta.env.BASE_URL}placeholder.svg`
 const hasError = ref(false)
 
 watch(

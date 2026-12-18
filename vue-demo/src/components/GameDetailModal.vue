@@ -62,7 +62,7 @@ const emit = defineEmits<{
   close: []
 }>()
 
-const fallbackIcon = '/placeholder.svg'
+const fallbackIcon = `${import.meta.env.BASE_URL}placeholder.svg`
 const hasError = ref(false)
 const launched = ref(false)
 
