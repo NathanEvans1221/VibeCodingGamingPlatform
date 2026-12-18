@@ -1,56 +1,45 @@
 <template>
-  <div
-    v-if="game"
-    class="modal-backdrop"
-    role="dialog"
-    aria-modal="true"
-    :aria-labelledby="`game-modal-title-${game.id}`"
-    @click.self="$emit('close')"
+  <BaseModal
+    :open="Boolean(game)"
+    :labelled-by="game ? `game-modal-title-${game.id}` : 'game-modal-title'"
+    close-label="關閉遊戲詳情"
+    max-width="520px"
+    @close="emit('close')"
   >
-    <div class="modal-panel">
-      <button
-        type="button"
-        class="close-button"
-        aria-label="關閉遊戲詳情"
-        @click="$emit('close')"
-      >
-        ×
-      </button>
+    <div v-if="game" class="modal-body">
+      <div class="modal-icon">
+        <img :src="iconSrc" :alt="game.name" @error="hasError = true">
+      </div>
+      <div class="modal-info">
+        <span class="category-badge">{{ categoryLabel }}</span>
+        <h2 :id="`game-modal-title-${game.id}`">{{ game.name }}</h2>
+        <p class="modal-description">{{ game.description }}</p>
 
-      <div class="modal-body">
-        <div class="modal-icon">
-          <img :src="iconSrc" :alt="game.name" @error="hasError = true">
-        </div>
-        <div class="modal-info">
-          <span class="category-badge">{{ categoryLabel }}</span>
-          <h2 :id="`game-modal-title-${game.id}`">{{ game.name }}</h2>
-          <p class="modal-description">{{ game.description }}</p>
+        <p v-if="launched" class="launch-notice" role="status">
+          已啟動「{{ game.name }}」Demo 試玩模式（此為前端展示環境）。
+        </p>
 
-          <p v-if="launched" class="launch-notice" role="status">
-            已啟動「{{ game.name }}」Demo 試玩模式（此為前端展示環境）。
-          </p>
-
-          <div class="modal-actions">
-            <button type="button" class="primary-button" @click="launched = true">
-              立即試玩 (Demo)
-            </button>
-            <a
-              class="secondary-link"
-              :href="game.detailUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              官方介紹頁
-            </a>
-          </div>
+        <div class="modal-actions">
+          <button type="button" class="primary-button" @click="launched = true">
+            立即試玩 (Demo)
+          </button>
+          <a
+            class="secondary-link"
+            :href="game.detailUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            官方介紹頁
+          </a>
         </div>
       </div>
     </div>
-  </div>
+  </BaseModal>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import BaseModal from './BaseModal.vue'
 import { getCategoryLabel } from '../data/categories'
 import type { Game } from '../types'
 
@@ -81,65 +70,9 @@ const iconSrc = computed(() =>
 const categoryLabel = computed(() =>
   props.game ? getCategoryLabel(props.game.category) : ''
 )
-
-function handleKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && props.game) {
-    emit('close')
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeydown)
-})
 </script>
 
 <style scoped>
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background-color: rgba(0, 0, 0, 0.72);
-}
-
-.modal-panel {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-  background-color: #242424;
-  border: 1px solid #3a3a3a;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-}
-
-.close-button {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 32px;
-  height: 32px;
-  border: 1px solid #444;
-  border-radius: 6px;
-  background-color: #2f2f2f;
-  color: #ddd;
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.close-button:hover {
-  color: #fff;
-  border-color: #ffd700;
-}
-
 .modal-body {
   display: flex;
   gap: 20px;
@@ -240,7 +173,6 @@ onUnmounted(() => {
   color: #ffd700;
 }
 
-.close-button:focus-visible,
 .primary-button:focus-visible,
 .secondary-link:focus-visible {
   outline: 2px solid #ffd700;

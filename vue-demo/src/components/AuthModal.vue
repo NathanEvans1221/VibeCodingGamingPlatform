@@ -1,91 +1,80 @@
 <template>
-  <div
-    v-if="open"
-    class="modal-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="auth-modal-title"
-    @click.self="$emit('close')"
+  <BaseModal
+    :open="open"
+    labelled-by="auth-modal-title"
+    close-label="關閉會員視窗"
+    max-width="400px"
+    @close="emit('close')"
   >
-    <div class="modal-panel">
+    <div class="auth-tabs" role="tablist" aria-label="會員模式">
       <button
         type="button"
-        class="close-button"
-        aria-label="關閉會員視窗"
-        @click="$emit('close')"
+        role="tab"
+        :aria-selected="mode === 'login'"
+        :class="['tab-button', { active: mode === 'login' }]"
+        @click="switchMode('login')"
       >
-        ×
+        會員登入
       </button>
-
-      <div class="auth-tabs" role="tablist" aria-label="會員模式">
-        <button
-          type="button"
-          role="tab"
-          :aria-selected="mode === 'login'"
-          :class="['tab-button', { active: mode === 'login' }]"
-          @click="switchMode('login')"
-        >
-          會員登入
-        </button>
-        <button
-          type="button"
-          role="tab"
-          :aria-selected="mode === 'register'"
-          :class="['tab-button', { active: mode === 'register' }]"
-          @click="switchMode('register')"
-        >
-          註冊帳號
-        </button>
-      </div>
-
-      <h2 id="auth-modal-title">{{ mode === 'login' ? '登入會員 (Demo)' : '建立 Demo 帳號' }}</h2>
-      <p class="demo-note">僅供前端介面展示，不會儲存或傳送任何真實帳號資料。</p>
-
-      <form class="auth-form" @submit.prevent="handleSubmit">
-        <label class="field">
-          <span>帳號名稱</span>
-          <input
-            v-model.trim="username"
-            type="text"
-            autocomplete="username"
-            placeholder="請輸入帳號（至少 2 字元）"
-          >
-        </label>
-
-        <label class="field">
-          <span>密碼</span>
-          <input
-            v-model="password"
-            type="password"
-            :autocomplete="mode === 'login' ? 'current-password' : 'new-password'"
-            placeholder="請輸入密碼（至少 4 字元）"
-          >
-        </label>
-
-        <label v-if="mode === 'register'" class="field">
-          <span>確認密碼</span>
-          <input
-            v-model="confirmPassword"
-            type="password"
-            autocomplete="new-password"
-            placeholder="請再次輸入密碼"
-          >
-        </label>
-
-        <p v-if="errorMessage" class="error-message" role="alert">
-          {{ errorMessage }}
-        </p>
-
-        <button type="submit" class="submit-button">
-          {{ mode === 'login' ? '登入' : '完成註冊' }}
-        </button>
-      </form>
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="mode === 'register'"
+        :class="['tab-button', { active: mode === 'register' }]"
+        @click="switchMode('register')"
+      >
+        註冊帳號
+      </button>
     </div>
-  </div>
+
+    <h2 id="auth-modal-title">{{ mode === 'login' ? '登入會員 (Demo)' : '建立 Demo 帳號' }}</h2>
+    <p class="demo-note">僅供前端介面展示，不會儲存或傳送任何真實帳號資料。</p>
+
+    <form class="auth-form" @submit.prevent="handleSubmit">
+      <label class="field">
+        <span>帳號名稱</span>
+        <input
+          v-model.trim="username"
+          type="text"
+          autocomplete="username"
+          placeholder="請輸入帳號（至少 2 字元）"
+        >
+      </label>
+
+      <label class="field">
+        <span>密碼</span>
+        <input
+          v-model="password"
+          type="password"
+          :autocomplete="mode === 'login' ? 'current-password' : 'new-password'"
+          placeholder="請輸入密碼（至少 4 字元）"
+        >
+      </label>
+
+      <label v-if="mode === 'register'" class="field">
+        <span>確認密碼</span>
+        <input
+          v-model="confirmPassword"
+          type="password"
+          autocomplete="new-password"
+          placeholder="請再次輸入密碼"
+        >
+      </label>
+
+      <p v-if="errorMessage" class="error-message" role="alert">
+        {{ errorMessage }}
+      </p>
+
+      <button type="submit" class="submit-button">
+        {{ mode === 'login' ? '登入' : '完成註冊' }}
+      </button>
+    </form>
+  </BaseModal>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
+import BaseModal from './BaseModal.vue'
 
 export type AuthMode = 'login' | 'register'
 
@@ -144,60 +133,9 @@ function handleSubmit() {
   password.value = ''
   confirmPassword.value = ''
 }
-
-function handleKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && props.open) {
-    emit('close')
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeydown)
-})
 </script>
 
 <style scoped>
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background-color: rgba(0, 0, 0, 0.72);
-}
-
-.modal-panel {
-  position: relative;
-  width: 100%;
-  max-width: 400px;
-  background-color: #242424;
-  border: 1px solid #3a3a3a;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-}
-
-.close-button {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 32px;
-  height: 32px;
-  border: 1px solid #444;
-  border-radius: 6px;
-  background-color: #2f2f2f;
-  color: #ddd;
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
 .auth-tabs {
   display: flex;
   gap: 8px;
@@ -278,7 +216,6 @@ h2 {
   background-color: #ffdf33;
 }
 
-.close-button:focus-visible,
 .tab-button:focus-visible,
 .field input:focus-visible,
 .submit-button:focus-visible {

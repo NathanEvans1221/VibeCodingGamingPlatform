@@ -15,34 +15,27 @@
       </nav>
     </div>
 
-    <div
-      v-if="activeTopic"
-      class="footer-modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      :aria-labelledby="`footer-topic-${activeTopic.id}`"
-      @click.self="activeTopic = null"
+    <BaseModal
+      :open="Boolean(activeTopic)"
+      :labelled-by="activeTopic ? `footer-topic-${activeTopic.id}` : 'footer-topic'"
+      close-label="關閉資訊視窗"
+      max-width="440px"
+      panel-class="footer-modal-panel"
+      @close="activeTopic = null"
     >
-      <div class="footer-modal-panel">
-        <div class="footer-modal-header">
-          <h2 :id="`footer-topic-${activeTopic.id}`">{{ activeTopic.label }}</h2>
-          <button
-            type="button"
-            class="footer-close-button"
-            aria-label="關閉資訊視窗"
-            @click="activeTopic = null"
-          >
-            ×
-          </button>
-        </div>
+      <div v-if="activeTopic" class="footer-modal-content">
+        <h2 :id="`footer-topic-${activeTopic.id}`" class="footer-modal-title">
+          {{ activeTopic.label }}
+        </h2>
         <p class="footer-modal-body">{{ activeTopic.content }}</p>
       </div>
-    </div>
+    </BaseModal>
   </footer>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { ref } from 'vue'
+import BaseModal from './BaseModal.vue'
 
 interface FooterTopic {
   id: 'terms' | 'privacy' | 'contact'
@@ -70,20 +63,6 @@ const footerItems: FooterTopic[] = [
     content: '若對本 Demo 介面或原始碼有建議，請透過 GitHub Repository Issues 回報與討論。',
   },
 ]
-
-function handleKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && activeTopic.value) {
-    activeTopic.value = null
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeydown)
-})
 </script>
 
 <style scoped>
@@ -122,57 +101,20 @@ onUnmounted(() => {
   color: #ffd700;
 }
 
-.footer-link-button:focus-visible,
-.footer-close-button:focus-visible {
+.footer-link-button:focus-visible {
   outline: 2px solid #ffd700;
   outline-offset: 2px;
 }
 
-.footer-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background-color: rgba(0, 0, 0, 0.72);
+.footer-modal-content {
   text-align: left;
+  padding-right: 28px;
 }
 
-.footer-modal-panel {
-  width: 100%;
-  max-width: 440px;
-  background-color: #242424;
-  border: 1px solid #3a3a3a;
-  border-radius: 12px;
-  padding: 20px 24px;
-  color: #ddd;
-}
-
-.footer-modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.footer-modal-header h2 {
-  margin: 0;
+.footer-modal-title {
+  margin: 0 0 12px;
   font-size: 1.2rem;
   color: #ffd700;
-}
-
-.footer-close-button {
-  width: 32px;
-  height: 32px;
-  border: 1px solid #444;
-  border-radius: 6px;
-  background-color: #2f2f2f;
-  color: #ddd;
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
 }
 
 .footer-modal-body {

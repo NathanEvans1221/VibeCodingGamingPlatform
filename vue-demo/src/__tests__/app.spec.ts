@@ -88,12 +88,18 @@ describe('VibeCodingGamingPlatform App', () => {
     const root = mountComponent(App)
 
     const enterBtn = root.querySelector<HTMLButtonElement>('.enter-button')!
+    enterBtn.focus()
     enterBtn.click()
     await nextTick()
-    expect(root.querySelector('[role="dialog"]')?.textContent).toContain('立即試玩 (Demo)')
-    root.querySelector<HTMLButtonElement>('.close-button')!.click()
     await nextTick()
-    expect(root.querySelector('[role="dialog"]')).toBeNull()
+    const dialog = document.body.querySelector('[role="dialog"]')
+    expect(dialog?.textContent).toContain('立即試玩 (Demo)')
+    expect(dialog?.contains(document.activeElement)).toBe(true)
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await nextTick()
+    expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+    expect(document.activeElement).toBe(enterBtn)
 
     const loginBtn = Array.from(root.querySelectorAll<HTMLButtonElement>('.auth-button')).find(
       (btn) => btn.textContent?.trim() === '登入'
@@ -101,13 +107,13 @@ describe('VibeCodingGamingPlatform App', () => {
     loginBtn.click()
     await nextTick()
     const [userInput, passInput] = Array.from(
-      root.querySelectorAll<HTMLInputElement>('.auth-form input')
+      document.body.querySelectorAll<HTMLInputElement>('.auth-form input')
     )
     userInput.value = 'tester'
     userInput.dispatchEvent(new Event('input'))
     passInput.value = '1234'
     passInput.dispatchEvent(new Event('input'))
-    root.querySelector<HTMLFormElement>('.auth-form')!.dispatchEvent(new Event('submit', { cancelable: true }))
+    document.body.querySelector<HTMLFormElement>('.auth-form')!.dispatchEvent(new Event('submit', { cancelable: true }))
     await nextTick()
     expect(root.querySelector('.user-badge')?.textContent).toBe('tester')
 
@@ -116,7 +122,19 @@ describe('VibeCodingGamingPlatform App', () => {
     )!
     termsBtn.click()
     await nextTick()
-    expect(root.querySelector('.footer-modal-panel')?.textContent).toContain('服務條款')
+    expect(document.body.querySelector('.footer-modal-panel')?.textContent).toContain('服務條款')
+  })
+
+  it('closes mobile side menu on Escape key', async () => {
+    const root = mountComponent(App)
+    const toggleBtn = root.querySelector<HTMLButtonElement>('.menu-toggle')!
+    toggleBtn.click()
+    await nextTick()
+    expect(root.querySelector('#side-menu')?.classList.contains('is-open')).toBe(true)
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await nextTick()
+    expect(root.querySelector('#side-menu')?.classList.contains('is-open')).toBe(false)
   })
 })
 

@@ -137,12 +137,20 @@ function handleHashChange() {
   activeSection.value = parseSectionFromHash(window.location.hash)
 }
 
+function handleKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && isSideMenuOpen.value) {
+    isSideMenuOpen.value = false
+  }
+}
+
 onMounted(() => {
   window.addEventListener('hashchange', handleHashChange)
+  window.addEventListener('keydown', handleKeydown)
 })
 
 onUnmounted(() => {
   window.removeEventListener('hashchange', handleHashChange)
+  window.removeEventListener('keydown', handleKeydown)
 })
 
 const categories: Category[] = CATEGORIES
@@ -170,6 +178,7 @@ const filteredGames = computed<Game[]>(() => {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
 }
 
 .main-layout {
