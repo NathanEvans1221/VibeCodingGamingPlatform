@@ -3,7 +3,7 @@ Vibe Coding 使用 Google Antigravity 配合 Comet 瀏覽器分析需求，來�
 
 ![Online](./images/Online.png)
 
-## PROMTP
+## PROMPT
 [PROMPT](./PROMPT.md)
 
 ## 環境設定
@@ -16,7 +16,7 @@ Google Antigravity 使用 Gemini 3 Pro (High) 模式
 1. 分析結果: 已建立 Planning.md，包含詳細的組件結構與功能規劃。
 2. 專案內容: 已在 vue-demo 資料夾中建立 Vue 3 + Vite 專案，並實作了所有要求的組件 (HeaderNav, SideMenu, CategoryTabs, GameList, GameCard, FooterInfo)。
 3. 數據: 遊戲名稱已從目標網站提取並存入 src/data/games.json。
-4. 遊戲資料: `vue-demo/src/data/games.json` 已保存遊戲名稱、分類與遠端圖示網址；圖示載入失敗時會顯示本地備援圖。
+4. 遊戲資料: `vue-demo/src/data/games.json` 已保存遊戲名稱、分類與本地圖示路徑（`vue-demo/public/icons/`）；圖示載入失敗時會顯示本地備援圖。
 5. 執行: 請進入 vue-demo 資料夾執行 npm install 與 npm run dev 即可預覽。
 
 ## 執行方式

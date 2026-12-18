@@ -3,7 +3,7 @@
     "id": 1,
     "name": "範馬刃牙",
     "category": "global",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/25d6116d4f9f1b0441e879f982ebd8a0.png",
+    "icon": "/icons/game-1.png",
     "description": "熱血格鬥主題機台，高張力連擊特效與免費遊戲加乘。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-1"
   },
@@ -11,7 +11,7 @@
     "id": 2,
     "name": "寶石旋風",
     "category": "classic",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/189d6e178a658dfd59422a944ebb64bb.png",
+    "icon": "/icons/game-2.png",
     "description": "經典寶石消除 SLOT，連鎖爆擊累積倍數獎金。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-2"
   },
@@ -19,7 +19,7 @@
     "id": 3,
     "name": "鈔鑽錢",
     "category": "global",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/72b7ec8d8bef781df7ea6ff02efd4dec.png",
+    "icon": "/icons/game-3.png",
     "description": "奢華鈔票與鑽石主題，支援百搭符號與隨機彩金。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-3"
   },
@@ -27,7 +27,7 @@
     "id": 4,
     "name": "新悟空",
     "category": "classic",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/8bdfcba25c7a0e19d54311946609e033.png",
+    "icon": "/icons/game-4.png",
     "description": "西遊神話經典重現，分身百搭與大聖狂潮連發。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-4"
   },
@@ -35,7 +35,7 @@
     "id": 5,
     "name": "惡魔天使",
     "category": "classic",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/1693b16baa6c930e67004cc3194a6c00.png",
+    "icon": "/icons/game-5.png",
     "description": "雙陣營主題 SLOT，自由切換風格觸發高倍紅利。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-5"
   },
@@ -43,7 +43,7 @@
     "id": 6,
     "name": "六角SLOT",
     "category": "classic",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/ce084566a9665f9d2cbe2a1bf7ca6bd7.png",
+    "icon": "/icons/game-6.png",
     "description": "六角蜂巢盤面創新玩法，鄰近連線消除累積倍率。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-6"
   },
@@ -51,7 +51,7 @@
     "id": 7,
     "name": "火爆辣椒",
     "category": "global",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/2daa61c7ba26cb72568401ea6198095d.png",
+    "icon": "/icons/game-7.png",
     "description": "拉丁熱情辣椒主題，火辣鎖定盤面與疊加免費旋轉。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-7"
   },
@@ -59,7 +59,7 @@
     "id": 8,
     "name": "血咒德古拉",
     "category": "global",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/8cb02486658f6941f27c85230f2a75e9.png",
+    "icon": "/icons/game-8.png",
     "description": "暗黑哥德吸血鬼題材，夜間獵殺模式提升爆獎機會。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-8"
   },
@@ -67,7 +67,7 @@
     "id": 9,
     "name": "天才釣手",
     "category": "global",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/13a30c0648464ea841ed702ed8411712.png",
+    "icon": "/icons/game-9.png",
     "description": "趣味海釣主題機台，釣起稀有漁獲解鎖額外倍率。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-9"
   },
@@ -75,7 +75,7 @@
     "id": 10,
     "name": "霸三國 亂世梟雄",
     "category": "global",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/cbfb1942de097ad171f96e605942ccaf.png",
+    "icon": "/icons/game-10.png",
     "description": "三國英雄史詩風格，武將技能聯動觸發全盤獎勵。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-10"
   },
@@ -83,7 +83,7 @@
     "id": 11,
     "name": "奧丁之怒2",
     "category": "global",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/1a26e730a3efb55d25b76fec95e5529c.png",
+    "icon": "/icons/game-11.png",
     "description": "北歐神話雷霆續作，奧丁神力降臨全面升級賠率。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-11"
   },
@@ -91,7 +91,7 @@
     "id": 12,
     "name": "雷殿",
     "category": "global",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/bf20367a2017c4bcc8ac528125f48900.png",
+    "icon": "/icons/game-12.png",
     "description": "東方雷神主題機台，蓄力落雷連鎖擴展百搭符號。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-12"
   },
@@ -99,7 +99,7 @@
     "id": 13,
     "name": "妖界黃昏",
     "category": "global",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/e6db4c45dacd38cf74173862badc9e45.png",
+    "icon": "/icons/game-13.png",
     "description": "妖怪奇譚幻想世界，神祕卷軸開啟多重紅利關卡。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-13"
   },
@@ -107,7 +107,7 @@
     "id": 14,
     "name": "狼來了",
     "category": "global",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/f7751ddffef5ac805cccfd8f1b505d41.png",
+    "icon": "/icons/game-14.png",
     "description": "童話反轉狼群題材，滿月狂嚎觸發鎖定重轉機制。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-14"
   },
@@ -115,7 +115,7 @@
     "id": 15,
     "name": "阿尼瑪Lotta",
     "category": "special",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/880c063df1448fc2c5ed96fce75e5949.png",
+    "icon": "/icons/game-15.png",
     "description": "特殊球類彩票玩法，可愛角色陪伴即時開獎互動。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-15"
   },
@@ -123,7 +123,7 @@
     "id": 16,
     "name": "甘貝熊轉蛋機",
     "category": "jackpot",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/4d357c22765719dc5038796a9ea93e87.png",
+    "icon": "/icons/game-16.png",
     "description": "高人氣彩金轉蛋機，蒐集限定扭蛋衝擊累積大獎。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-16"
   },
@@ -131,7 +131,7 @@
     "id": 17,
     "name": "巨石3 羽蛇試煉",
     "category": "special",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/1763b2a23e493ab6849d4224a1514290.png",
+    "icon": "/icons/game-17.png",
     "description": "古文明神殿探險，連續消除石塊啟動羽蛇試煉倍率。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-17"
   },
@@ -139,7 +139,7 @@
     "id": 18,
     "name": "敲泥馬",
     "category": "special",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/43026dc7b67b86cf3117c445918c0b30.png",
+    "icon": "/icons/game-18.png",
     "description": "輕鬆紓壓敲擊小遊戲，節奏連打贏取驚喜獎勵。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-18"
   },
@@ -147,7 +147,7 @@
     "id": 19,
     "name": "摜蛋",
     "category": "chess",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/c9088b712d5670e9c90bd93447a7ecfe.png",
+    "icon": "/icons/game-19.png",
     "description": "經典四人組隊撲克棋牌，講究出牌策略與隊友默契。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-19"
   },
@@ -155,7 +155,7 @@
     "id": 20,
     "name": "鯊很大5",
     "category": "fish",
-    "icon": "https://storage.xin-stars.com/omp_xinstars/GameIntro/4c47f725ddf9eba8fc5e5d68b5494a15.png",
+    "icon": "/icons/game-20.png",
     "description": "多人同場深海捕魚續作，強力砲台鎖定巨型首領魚。",
     "detailUrl": "https://www.xin-stars.com/GameIntro/GAME_List/#game-20"
   }

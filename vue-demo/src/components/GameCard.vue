@@ -48,8 +48,15 @@ watch(
   }
 )
 
+function resolveIconUrl(icon: string): string {
+  if (icon.startsWith('/')) {
+    return `${import.meta.env.BASE_URL}${icon.slice(1)}`
+  }
+  return icon
+}
+
 const iconSrc = computed(() =>
-  hasError.value || !props.game.icon ? fallbackIcon : props.game.icon
+  hasError.value || !props.game.icon ? fallbackIcon : resolveIconUrl(props.game.icon)
 )
 
 const categoryLabel = computed(() => getCategoryLabel(props.game.category))
